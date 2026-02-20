@@ -1,0 +1,8 @@
+data/
+*py
+digit.hs
+ha.hs
+inference.hs
+*.json
+*.png
+dist-newstyle/
