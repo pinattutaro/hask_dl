@@ -3,6 +3,6 @@ data/
 digit.hs
 ha.hs
 inference.hs
-*.json
+# *.json
 *.png
 dist-newstyle/

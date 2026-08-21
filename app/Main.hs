@@ -631,7 +631,7 @@ learnMode :: IO ()
 learnMode = do
     let embedDim = 32
         window = 1
-        epochs = 50
+        epochs = 20
         alpha = 0.02
         trainingPairs = skipGramPairs window corpus
 
