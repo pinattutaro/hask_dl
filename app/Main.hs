@@ -615,16 +615,6 @@ nearestWordsFromVector net vec n = take n sorted
         scored = [ (w', cosineSimilarity vec (wordVector net w')) | w' <- vocabulary ]
         sorted = sortBy (\(_, a) (_, b) -> compare b a) scored
 
--- (|+|) :: String -> String -> [Double]
--- w1 |+| w2 = zipWith (+) (wordVector net w1) (wordVector net w2)
---     where
---         net = error "Network not available in this context. Use nearestWordsFromVector with a vector instead."
-
--- (|-|) :: String -> String -> [Double]
--- w1 |-| w2 = zipWith (-) (wordVector net w1) (wordVector net w2)
---     where
---         net = error "Network not available in this context. Use nearestWordsFromVector with a vector instead."
-
 networkFile :: FilePath
 networkFile = "network.json"
 
@@ -645,7 +635,9 @@ main = do
         "list"  -> useList
         "ls"    -> useList
         "add"   -> useAdditional
+        "+"     -> useAdditional
         "sub"   -> useSubtraction
+        "-"     -> useSubtraction
         _       -> putStrLn "不明なモードです。"
 
 learnMode :: IO ()
@@ -653,7 +645,7 @@ learnMode = do
     let embedDim = 32
         window = 1
         epochs = 20
-        alpha = 0.02
+        alpha = 0.05
         trainingPairs = skipGramPairs window corpus
 
     putStrLn ("vocabulary size: " ++ show vocabSize)
