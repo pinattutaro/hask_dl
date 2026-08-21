@@ -155,7 +155,7 @@ learn e alpha net spv loss = epoch e net
                         l' = Layer {
                             weight = w #- (alpha #* dw),
                             -- bias = b #- (alpha #* db),
-                            bias = b
+                            bias = b,
                             activator = act
                         }     
                         nextDelta' = t w #* delta     
@@ -586,10 +586,10 @@ createSkipGramNetwork :: Int -> Int -> IO Network
 createSkipGramNetwork vocab embedDim = do
     wIn <- randomMatrix embedDim vocab
     -- bIn <- randomVector embedDim
-    bIn <- replicate embedDim [0.0]  -- Initialize bias for input layer to zero
+    let bIn = replicate embedDim [0.0]  -- Initialize bias for input layer to zero
     wOut <- randomMatrix vocab embedDim
     -- bOut <- randomVector vocab
-    bOut <- replicate vocab [0.0]  -- Initialize bias for output layer to zero
+    let bOut = replicate vocab [0.0]  -- Initialize bias for output layer to zero
     return [Layer wIn bIn linear, Layer wOut bOut softmax]
 
 wordVector :: Network -> String -> [Double]
